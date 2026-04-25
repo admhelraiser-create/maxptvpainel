@@ -10,11 +10,16 @@ import {
 export const FAQ = () => {
   const { t } = useI18n();
   return (
-    <section id="faq" data-testid="faq-section" className="py-24 px-5 lg:px-8 bg-[#050505]">
+    <section id="faq" data-testid="faq-section" className="py-28 md:py-32 px-5 lg:px-8 bg-[#050505]">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-12">
-          <span className="text-xs uppercase tracking-[0.3em] text-[var(--gold)]">✦ FAQ</span>
-          <h2 className="mt-3 font-display font-black text-4xl md:text-5xl tracking-tighter">
+        <div className="hairline mb-16" />
+        <div className="mb-14">
+          <span className="eyebrow">
+            <span className="eyebrow-num">06</span>
+            <span className="eyebrow-line" />
+            <span>FAQ</span>
+          </span>
+          <h2 className="mt-5 h-display text-4xl md:text-5xl lg:text-6xl">
             {t.faq.title}
           </h2>
         </div>

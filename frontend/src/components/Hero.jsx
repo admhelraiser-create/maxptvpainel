@@ -38,24 +38,28 @@ export const Hero = ({ onCtaClick, onSecondaryClick }) => {
         <div className="max-w-3xl">
           <span
             data-testid="hero-eyebrow"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--cyan)]/30 bg-[var(--cyan)]/5 px-3 py-1 text-xs font-medium tracking-[0.2em] text-[var(--cyan)] fade-up"
+            className="eyebrow fade-up"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--cyan)] animate-pulse" />
-            {t.hero.eyebrow}
+            <span className="text-[var(--cyan)]">{t.hero.eyebrow}</span>
+            <span className="eyebrow-line" />
+            <span className="text-white/40">est. 2026</span>
           </span>
 
           <h1
             data-testid="hero-title"
-            className="mt-6 font-display font-black text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tighter fade-up"
+            className="mt-7 h-display text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] fade-up"
             style={{ animationDelay: "0.1s" }}
           >
             <span className="block">{t.hero.title_1}</span>
-            <span className="block text-[var(--gold)]">{t.hero.title_2}</span>
+            <span className="block">
+              <span className="text-[var(--gold)]">{t.hero.title_2}</span>
+            </span>
           </h1>
 
           <p
             data-testid="hero-subtitle"
-            className="mt-7 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed fade-up"
+            className="mt-8 text-lg md:text-xl text-white/65 max-w-xl leading-relaxed fade-up font-light"
             style={{ animationDelay: "0.2s" }}
           >
             {t.hero.subtitle}
@@ -84,17 +88,21 @@ export const Hero = ({ onCtaClick, onSecondaryClick }) => {
           </div>
 
           <div
-            className="mt-14 grid grid-cols-3 max-w-lg gap-6 fade-up"
+            className="mt-16 flex items-stretch max-w-xl fade-up"
             style={{ animationDelay: "0.4s" }}
           >
             {[
               { v: t.hero.stat_1_value, l: t.hero.stat_1_label },
               { v: t.hero.stat_2_value, l: t.hero.stat_2_label },
               { v: t.hero.stat_3_value, l: t.hero.stat_3_label },
-            ].map((s, i) => (
-              <div key={i} data-testid={`hero-stat-${i}`}>
-                <div className="font-display font-black text-3xl md:text-4xl text-white">{s.v}</div>
-                <div className="text-xs uppercase tracking-widest text-white/50 mt-1">{s.l}</div>
+            ].map((s, i, arr) => (
+              <div
+                key={i}
+                data-testid={`hero-stat-${i}`}
+                className={`flex-1 ${i !== 0 ? "pl-6" : ""} ${i !== arr.length - 1 ? "pr-6 border-r border-white/10" : ""}`}
+              >
+                <div className="font-display font-black text-3xl md:text-4xl text-white tracking-tighter">{s.v}</div>
+                <div className="text-[10px] uppercase tracking-[0.25em] text-white/45 mt-2 font-semibold">{s.l}</div>
               </div>
             ))}
           </div>

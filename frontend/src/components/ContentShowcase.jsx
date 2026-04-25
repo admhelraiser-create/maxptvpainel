@@ -10,8 +10,21 @@ export const ContentShowcase = () => {
   return (
     <section id="content" data-testid="content-showcase" className="bg-[#050505]">
       <Marquee />
-      <div className="py-20 px-5 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
+      <div className="py-24 md:py-28 px-5 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12 items-end">
+            <div className="md:col-span-7">
+              <span className="eyebrow">
+                <span className="eyebrow-num">03</span>
+                <span className="eyebrow-line" />
+                <span>{t.nav.content}</span>
+              </span>
+              <h2 className="mt-5 h-display text-4xl md:text-5xl lg:text-6xl">
+                {t.locale === "en" ? "Everything you love. In one place." : t.locale === "es" ? "Todo lo que amas. En un solo lugar." : "Tudo o que você ama. Em um só lugar."}
+              </h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           <div
             data-testid="showcase-sports"
             className="relative md:col-span-7 rounded-2xl overflow-hidden border border-white/10 group lift"
@@ -60,6 +73,7 @@ export const ContentShowcase = () => {
                   : "Lançamentos, clássicos e séries exclusivas em 4K."}
               </p>
             </div>
+          </div>
           </div>
         </div>
       </div>

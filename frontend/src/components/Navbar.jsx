@@ -34,7 +34,7 @@ export const Navbar = ({ onSubscribeClick }) => {
         scrolled ? "glass" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-[68px] flex items-center justify-between">
         <a href="/" className="flex items-center gap-2.5" data-testid="brand-logo">
           <span className="grid place-items-center h-9 w-9 rounded-xl bg-[var(--gold)]/10 border border-[var(--gold)]/30">
             <Tv className="h-5 w-5 text-[var(--gold)]" />
@@ -44,15 +44,16 @@ export const Navbar = ({ onSubscribeClick }) => {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-9">
           {links.map((l) => (
             <button
               key={l.id}
               data-testid={`nav-link-${l.id}`}
               onClick={() => goTo(l.id)}
-              className="text-sm text-white/70 hover:text-white transition"
+              className="relative text-sm text-white/65 hover:text-white transition group font-medium"
             >
               {l.label}
+              <span className="absolute -bottom-1 left-0 w-0 group-hover:w-full h-px bg-[var(--gold)] transition-all duration-300" />
             </button>
           ))}
         </nav>
