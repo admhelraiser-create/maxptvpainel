@@ -33,6 +33,12 @@ export const dictionary = {
       trust_2: "Dados criptografados",
       trust_3: "Ativação em 5 min",
     },
+    channels: {
+      eyebrow: "Principais canais",
+      title: "Os canais que você ama, todos aqui.",
+      subtitle: "Acesso completo a esportes, filmes, séries e canais internacionais ao vivo.",
+      note: "Marcas e logos são propriedade de seus respectivos donos. Disponibilidade pode variar.",
+    },
     hero: {
       eyebrow: "STREAMING PREMIUM",
       title_1: "Sua TV reinventada.",
@@ -96,9 +102,9 @@ export const dictionary = {
     testimonials: {
       title: "Quem assina, recomenda.",
       items: [
-        { name: "Carla M.", role: "São Paulo - SP", text: "A qualidade 4K é sensacional. Nunca tive travamento, mesmo nos jogos ao vivo." },
-        { name: "Rafael S.", role: "Rio de Janeiro - RJ", text: "Suporte 24h é real. Resolveram meu problema às 2h da manhã. Recomendo demais." },
-        { name: "Bia L.", role: "Belo Horizonte - MG", text: "Assinei no semestral e economizei muito. Catálogo completíssimo." },
+        { name: "André Ferreira", role: "Lisboa, PT", text: "Imagem 4K perfeita, suporte rápido no WhatsApp. Vejo Premier League sem nenhum travamento." },
+        { name: "Mariana Costa", role: "Porto, PT", text: "Comparei com várias opções e Max IPTV foi a melhor: instalou em 5 minutos e funciona em todas as TVs lá de casa." },
+        { name: "Rafael Almeida", role: "Braga, PT", text: "Plano anual valeu cada cêntimo. Filmes em estreia, séries em 4K e nunca tive problema. Recomendo aos amigos sempre." },
       ],
     },
     footer: {
@@ -155,6 +161,12 @@ export const dictionary = {
       trust_2: "Encrypted data",
       trust_3: "5 min activation",
     },
+    channels: {
+      eyebrow: "Top channels",
+      title: "All your favourite channels, in one place.",
+      subtitle: "Full access to live sports, movies, series and international channels.",
+      note: "Brands and logos belong to their respective owners. Availability may vary.",
+    },
     hero: {
       eyebrow: "PREMIUM STREAMING",
       title_1: "Your TV, reimagined.",
@@ -201,9 +213,9 @@ export const dictionary = {
     testimonials: {
       title: "Subscribers love it.",
       items: [
-        { name: "Carla M.", role: "São Paulo, BR", text: "The 4K quality is amazing. Never lagged, even on live games." },
-        { name: "Rafael S.", role: "Rio, BR", text: "24h support is real. They fixed my issue at 2 AM. Highly recommend." },
-        { name: "Bia L.", role: "Belo Horizonte, BR", text: "I picked the semiannual and saved a lot. Huge catalog." },
+        { name: "André Ferreira", role: "Lisbon, PT", text: "Crystal-clear 4K image and fast WhatsApp support. I watch Premier League without a single hiccup." },
+        { name: "Mariana Costa", role: "Porto, PT", text: "Compared several options and Max IPTV was the best — installed in 5 minutes and works on every TV at home." },
+        { name: "Rafael Almeida", role: "Braga, PT", text: "The yearly plan was worth every cent. Latest movies, 4K series and never an issue. I always recommend to friends." },
       ],
     },
     footer: { tagline: "Premium streaming for those who won't settle.", contact: "Contact", legal: "Legal", terms: "Terms", privacy: "Privacy", rights: "All rights reserved." },
@@ -242,6 +254,12 @@ export const dictionary = {
       trust_1: "Compra protegida",
       trust_2: "Datos cifrados",
       trust_3: "Activación en 5 min",
+    },
+    channels: {
+      eyebrow: "Canales principales",
+      title: "Tus canales favoritos, todos aquí.",
+      subtitle: "Acceso completo a deportes, películas, series y canales internacionales en vivo.",
+      note: "Marcas y logos pertenecen a sus respectivos dueños. Disponibilidad puede variar.",
     },
     hero: {
       eyebrow: "STREAMING PREMIUM",
@@ -289,9 +307,9 @@ export const dictionary = {
     testimonials: {
       title: "Quien se suscribe, recomienda.",
       items: [
-        { name: "Carla M.", role: "São Paulo, BR", text: "La calidad 4K es increíble. Nunca tuve cortes ni en juegos en vivo." },
-        { name: "Rafael S.", role: "Río, BR", text: "Soporte 24h real. Resolvieron mi problema a las 2 AM. Lo recomiendo." },
-        { name: "Bia L.", role: "Belo Horizonte, BR", text: "Cogí el semestral y ahorré mucho. Catálogo enorme." },
+        { name: "André Ferreira", role: "Lisboa, PT", text: "Imagen 4K perfecta y soporte rápido por WhatsApp. Veo Premier League sin un solo corte." },
+        { name: "Mariana Costa", role: "Oporto, PT", text: "Comparé varias opciones y Max IPTV fue la mejor: se instaló en 5 minutos y funciona en todas las TVs de casa." },
+        { name: "Rafael Almeida", role: "Braga, PT", text: "El plan anual valió cada céntimo. Estrenos, series en 4K y nunca tuve problemas. Lo recomiendo siempre." },
       ],
     },
     footer: { tagline: "Streaming premium para quien no acepta menos.", contact: "Contacto", legal: "Legal", terms: "Términos", privacy: "Privacidad", rights: "Todos los derechos reservados." },

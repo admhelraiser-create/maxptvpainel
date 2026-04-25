@@ -3,12 +3,18 @@ from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import asyncio
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
+
+try:
+    import resend
+except ImportError:  # pragma: no cover
+    resend = None
 
 
 ROOT_DIR = Path(__file__).parent
@@ -21,6 +27,12 @@ db = client[os.environ['DB_NAME']]
 ADMIN_USER = os.environ.get('ADMIN_USER', 'admin')
 ADMIN_PASS = os.environ.get('ADMIN_PASS', 'admin123')
 ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN', 'iptv-admin-token-secret')
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '').strip()
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev').strip()
+NOTIFY_EMAIL = os.environ.get('NOTIFY_EMAIL', '').strip()
+
+if resend and RESEND_API_KEY:
+    resend.api_key = RESEND_API_KEY
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -116,15 +128,21 @@ class LoginRequest(BaseModel):
 class Settings(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = "settings"
-    whatsapp_number: str = "5511999999999"
-    business_name: str = "NeonStream IPTV"
-    support_email: str = "contato@neonstream.tv"
+    whatsapp_number: str = "351932193881"
+    business_name: str = "Max IPTV Stream"
+    support_email: str = "contato@maxptv.pt"
+    instagram: str = "@dissedias"
+    notify_email: str = ""
+    primary_color: str = "#FFD700"
 
 
 class SettingsUpdate(BaseModel):
     whatsapp_number: Optional[str] = None
     business_name: Optional[str] = None
     support_email: Optional[str] = None
+    instagram: Optional[str] = None
+    notify_email: Optional[str] = None
+    primary_color: Optional[str] = None
 
 
 # -------------------- Auth --------------------
@@ -135,6 +153,63 @@ def require_admin(authorization: Optional[str] = Header(None)):
     if token != ADMIN_TOKEN:
         raise HTTPException(status_code=401, detail="Invalid token")
     return True
+
+
+# -------------------- Email notifications --------------------
+async def send_admin_notification(subject: str, html: str) -> None:
+    """Send notification email via Resend. Silently skip if not configured."""
+    if not (resend and RESEND_API_KEY):
+        logger.info("Resend not configured; skipping email notification.")
+        return
+    try:
+        s = await db.settings.find_one({"id": "settings"}, {"_id": 0})
+        recipient = NOTIFY_EMAIL or (s and s.get("notify_email")) or (s and s.get("support_email"))
+        if not recipient:
+            logger.warning("No recipient email configured; skipping notification.")
+            return
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [recipient],
+            "subject": subject,
+            "html": html,
+        }
+        await asyncio.to_thread(resend.Emails.send, params)
+    except Exception as e:
+        logger.error(f"Failed to send notification email: {e}")
+
+
+def _order_email_html(order: Order) -> str:
+    return f"""
+    <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:auto;background:#0A0A0A;color:#fff;padding:24px;border-radius:12px;">
+      <h2 style="color:#FFD700;margin:0 0 16px;">Novo pedido recebido</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;color:#ddd;">
+        <tr><td style="padding:6px 0;color:#999;">Plano</td><td style="padding:6px 0;"><b>{order.plan_name}</b> ({order.plan_key})</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Valor</td><td style="padding:6px 0;color:#FFD700;"><b>R$ {order.plan_price:.2f}</b></td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Nome</td><td style="padding:6px 0;">{order.name}</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">E-mail</td><td style="padding:6px 0;">{order.email}</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Telefone</td><td style="padding:6px 0;">{order.phone}</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Idioma</td><td style="padding:6px 0;">{order.locale}</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Observações</td><td style="padding:6px 0;">{order.notes or '-'}</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Data</td><td style="padding:6px 0;">{order.created_at}</td></tr>
+      </table>
+      <p style="margin-top:24px;color:#888;font-size:12px;">Acesse o painel admin para gerenciar este pedido.</p>
+    </div>
+    """
+
+
+def _trial_email_html(trial: Trial) -> str:
+    return f"""
+    <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:auto;background:#0A0A0A;color:#fff;padding:24px;border-radius:12px;">
+      <h2 style="color:#00E5FF;margin:0 0 16px;">Novo pedido de teste grátis</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;color:#ddd;">
+        <tr><td style="padding:6px 0;color:#999;">Nome</td><td style="padding:6px 0;"><b>{trial.name}</b></td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Telefone</td><td style="padding:6px 0;">{trial.phone}</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Idioma</td><td style="padding:6px 0;">{trial.locale}</td></tr>
+        <tr><td style="padding:6px 0;color:#999;">Data</td><td style="padding:6px 0;">{trial.created_at}</td></tr>
+      </table>
+      <p style="margin-top:24px;color:#888;font-size:12px;">Lead capturado pelo formulário de teste grátis.</p>
+    </div>
+    """
 
 
 # -------------------- Routes --------------------
@@ -202,6 +277,10 @@ async def create_order(payload: OrderCreate):
         notes=payload.notes,
     )
     await db.orders.insert_one(order.model_dump())
+    asyncio.create_task(send_admin_notification(
+        subject=f"[Pedido] {order.name} - {order.plan_name}",
+        html=_order_email_html(order),
+    ))
     return order
 
 
@@ -225,6 +304,10 @@ async def delete_order(order_id: str, _: bool = Depends(require_admin)):
 async def create_trial(payload: TrialCreate):
     trial = Trial(name=payload.name, phone=payload.phone, locale=payload.locale)
     await db.trials.insert_one(trial.model_dump())
+    asyncio.create_task(send_admin_notification(
+        subject=f"[Teste Grátis] {trial.name}",
+        html=_trial_email_html(trial),
+    ))
     return trial
 
 

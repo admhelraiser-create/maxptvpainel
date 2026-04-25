@@ -3,10 +3,13 @@ import { useI18n } from "../i18n/I18nContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Tv, Menu, X } from "lucide-react";
 
-export const Navbar = ({ onSubscribeClick }) => {
+export const Navbar = ({ onSubscribeClick, settings }) => {
   const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const brandName = settings?.business_name || "Max IPTV";
+  const [first, ...rest] = brandName.split(" ");
+  const brandTail = rest.join(" ");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -40,7 +43,8 @@ export const Navbar = ({ onSubscribeClick }) => {
             <Tv className="h-5 w-5 text-[var(--gold)]" />
           </span>
           <span className="font-display font-black text-lg tracking-tight">
-            Neon<span className="text-[var(--gold)]">Stream</span>
+            {first}
+            {brandTail && <span className="text-[var(--gold)]"> {brandTail}</span>}
           </span>
         </a>
 

@@ -75,6 +75,65 @@ class TestSettings:
         assert "whatsapp_number" in s and s["whatsapp_number"]
         assert "support_email" in s and s["support_email"]
 
+    def test_get_settings_iteration3_defaults(self, client):
+        # Iteration 3: brand renamed + new fields
+        r = client.get(f"{API}/settings")
+        assert r.status_code == 200
+        s = r.json()
+        assert s["business_name"] == "Max IPTV Stream", s
+        assert s["whatsapp_number"] == "351932193881"
+        assert s["support_email"] == "contato@maxptv.pt"
+        assert s["instagram"] == "@dissedias"
+        assert "notify_email" in s
+        assert s["primary_color"] == "#FFD700"
+
+    def test_update_settings_new_fields_persist(self, client, auth_client):
+        original = client.get(f"{API}/settings").json()
+        payload = {
+            "instagram": "@test_handle",
+            "notify_email": "TEST_notify@example.com",
+            "primary_color": "#00FF99",
+        }
+        r = auth_client.put(f"{API}/settings", json=payload)
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["instagram"] == "@test_handle"
+        assert body["notify_email"] == "TEST_notify@example.com"
+        assert body["primary_color"] == "#00FF99"
+        # Verify persistence via GET
+        g = client.get(f"{API}/settings").json()
+        assert g["instagram"] == "@test_handle"
+        assert g["notify_email"] == "TEST_notify@example.com"
+        assert g["primary_color"] == "#00FF99"
+        # Restore originals
+        auth_client.put(f"{API}/settings", json={
+            "instagram": original["instagram"],
+            "notify_email": original.get("notify_email", ""),
+            "primary_color": original["primary_color"],
+        })
+
+
+# ---------- Resend no-op when key missing ----------
+class TestResendNoOp:
+    def test_order_creation_does_not_fail_without_resend_key(self, client):
+        # POST /api/orders triggers send_admin_notification asynchronously.
+        # With RESEND_API_KEY empty, it must log and skip without raising.
+        payload = {
+            "name": "TEST_ResendNoOp",
+            "email": "noop@example.com",
+            "phone": "+5511900000001",
+            "plan_key": "mensal",
+        }
+        r = client.post(f"{API}/orders", json=payload)
+        assert r.status_code == 200, r.text
+        assert "id" in r.json()
+
+    def test_trial_creation_does_not_fail_without_resend_key(self, client):
+        payload = {"name": "TEST_TrialResendNoOp", "phone": "+5511900000002", "locale": "pt-BR"}
+        r = client.post(f"{API}/trial", json=payload)
+        assert r.status_code == 200, r.text
+        assert "id" in r.json()
+
 
 # ---------- Auth ----------
 class TestAuth:

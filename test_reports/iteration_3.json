@@ -1,0 +1,39 @@
+{
+  "summary": "Iteration 3 testing complete. Backend: 26/26 pytest passed (added 2 settings tests + 2 Resend no-op tests). Frontend: brand renamed to 'Max IPTV Stream' (gold span verified), new ChannelLogos section renders with all 11 channel tiles (sportv,espn,hbo,telecine,discovery,warner,axn,fx,bbc,cnn,cartoon-network), footer shows contato@maxptv.pt / +351932193881 / @dissedias linking to instagram.com/dissedias, PT testimonials (André Ferreira/Lisboa, Mariana Costa/Porto, Rafael Almeida/Braga) present, FAQ accordion + pricing-cta-semestral checkout dialog + hero-cta-trial dialog + language switcher all working. Admin Settings tab exposes settings-instagram, settings-notify-email, settings-color (with color preview swatch); save persists all 3 new fields end-to-end (verified via /api/settings GET). Resend no-op confirmed: backend logs contain 'Resend not configured; skipping email notification.' on each /api/orders and /api/trial call, with no exceptions.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminPage", "issue": "Admin page still hardcodes 'NeonStream' brand in two places (login card header and admin top nav) instead of reading settings.business_name. The public landing page navbar/footer were correctly updated, but admin UI was missed in the rename.", "selector": "/app/frontend/src/pages/AdminPage.jsx lines 61 and 220", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Replace hardcoded 'NeonStream' string in /app/frontend/src/pages/AdminPage.jsx (2 occurrences, lines 61 and 220) with settings.business_name (or fallback to 'Max IPTV Stream').",
+    "Optional (carryover from iter 2): emoji-in-wa.me URL still produces %EF%BF%BD; consider switching TrialDialog/CheckoutDialog message_intro to plain text or using String.fromCodePoint at runtime."
+  ],
+  "critical_code_review_comments": [
+    "server.py: send_admin_notification correctly catches all exceptions, so a runtime Resend failure won't break order creation — good. asyncio.create_task(send_admin_notification(...)) is fire-and-forget; no retry/queue, but acceptable for MVP.",
+    "server.py: NOTIFY_EMAIL env override takes precedence over the DB settings.notify_email field — documented behavior is fine but worth noting in admin UI (currently the admin Settings hint says 'Requer RESEND_API_KEY configurada no servidor' which is accurate).",
+    "ChannelLogos.jsx: external Wikipedia CDN URLs may rate-limit or return 404 for some channel SVGs; 'brightness(0) invert(1)' filter masks load failures visually. Consider self-hosting these logos in /app/frontend/public/channels/ for reliability.",
+    "AdminPage: hardcoded brand string is a code-smell — settings.business_name is already fetched, just thread it through.",
+    "Settings model: notify_email defaults to empty string; once a user populates it via admin UI without RESEND_API_KEY, the email still won't be sent (correct behavior, but the Save toast doesn't communicate that)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (26/26)", "frontend": "~95%"},
+  "test_credentials": "admin / admin123 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "TEST_-prefixed orders/trials created during pytest; cleanup is per-test where possible. Admin Settings was temporarily mutated during UI test and restored to (@dissedias, empty notify_email, #ffd700) after assertions.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test file now has 26 tests in 6 classes (TestPlans, TestSettings [+2 iter3], TestResendNoOp [new], TestAuth, TestOrders, TestAdminUpdates, TestTrials). Run: pytest /app/backend/tests/backend_test.py -v. Iter 3 verified testids: channel-logos, channel-{sportv|espn|hbo|telecine|discovery|warner|axn|fx|bbc|cnn|cartoon-network}, settings-instagram, settings-notify-email, settings-color. Admin login: data-testid admin-username/admin-password/admin-login-submit. Settings tab id: admin-tab-settings. The only outstanding gap is the AdminPage 'NeonStream' hardcoded brand string (2 lines).",
+  "rca_of_the_issue": "Brand rename was applied to LandingPage Navbar/Footer (which read settings.business_name dynamically) but AdminPage.jsx contains two literal 'NeonStream' strings (lines 61, 220) that were not updated during the iteration 3 rename. Fix: read settings from the existing AdminPage state and substitute, or simply replace the literal."
+}

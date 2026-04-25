@@ -10,6 +10,7 @@ import { Testimonials } from "../components/Testimonials";
 import { FAQ } from "../components/FAQ";
 import { Footer } from "../components/Footer";
 import { WhatsAppFloat } from "../components/WhatsAppFloat";
+import { ChannelLogos } from "../components/ChannelLogos";
 import { CheckoutDialog } from "../components/CheckoutDialog";
 import { TrialDialog } from "../components/TrialDialog";
 import { api } from "../lib/api";
@@ -57,7 +58,7 @@ export default function LandingPage() {
   return (
     <>
       <PromoBar onTrialClick={openTrialDialog} />
-      <Navbar onSubscribeClick={subscribeQuick} />
+      <Navbar onSubscribeClick={subscribeQuick} settings={settings} />
       <main>
         <Hero
           onCtaClick={subscribeQuick}
@@ -66,6 +67,7 @@ export default function LandingPage() {
         />
         <Features />
         <ContentShowcase />
+        <ChannelLogos />
         <Pricing plans={plans} onSelect={openWith} />
         <PaymentMethods />
         <Testimonials />

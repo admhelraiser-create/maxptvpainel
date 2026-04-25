@@ -163,6 +163,9 @@ function AdminDashboard({ token, onLogout, t, locale }) {
         whatsapp_number: settings.whatsapp_number,
         business_name: settings.business_name,
         support_email: settings.support_email,
+        instagram: settings.instagram,
+        notify_email: settings.notify_email,
+        primary_color: settings.primary_color,
       });
       setSettings(res.data);
       toast.success("OK");
@@ -401,11 +404,11 @@ function AdminDashboard({ token, onLogout, t, locale }) {
                 value={settings.whatsapp_number}
                 onChange={(e) => setSettings({ ...settings, whatsapp_number: e.target.value })}
                 className="bg-black/40 border-white/10 text-white mt-1"
-                placeholder="5511999999999"
+                placeholder="351932193881"
               />
             </div>
             <div>
-              <Label className="text-white/70">Business name</Label>
+              <Label className="text-white/70">Nome da marca</Label>
               <Input
                 data-testid="settings-business"
                 value={settings.business_name}
@@ -414,13 +417,50 @@ function AdminDashboard({ token, onLogout, t, locale }) {
               />
             </div>
             <div>
-              <Label className="text-white/70">Support email</Label>
+              <Label className="text-white/70">E-mail de contato (público)</Label>
               <Input
                 data-testid="settings-email"
                 value={settings.support_email}
                 onChange={(e) => setSettings({ ...settings, support_email: e.target.value })}
                 className="bg-black/40 border-white/10 text-white mt-1"
               />
+            </div>
+            <div>
+              <Label className="text-white/70">Instagram</Label>
+              <Input
+                data-testid="settings-instagram"
+                value={settings.instagram || ""}
+                onChange={(e) => setSettings({ ...settings, instagram: e.target.value })}
+                className="bg-black/40 border-white/10 text-white mt-1"
+                placeholder="@maxiptv"
+              />
+            </div>
+            <div className="pt-3 border-t border-white/[0.08]">
+              <Label className="text-white/70">E-mail para receber pedidos (notificações)</Label>
+              <Input
+                data-testid="settings-notify-email"
+                value={settings.notify_email || ""}
+                onChange={(e) => setSettings({ ...settings, notify_email: e.target.value })}
+                className="bg-black/40 border-white/10 text-white mt-1"
+                placeholder="seu-email@dominio.com"
+              />
+              <p className="text-[11px] text-white/40 mt-1">Requer RESEND_API_KEY configurada no servidor.</p>
+            </div>
+            <div>
+              <Label className="text-white/70">Cor primária (hex)</Label>
+              <div className="flex gap-2 mt-1">
+                <Input
+                  data-testid="settings-color"
+                  value={settings.primary_color || "#FFD700"}
+                  onChange={(e) => setSettings({ ...settings, primary_color: e.target.value })}
+                  className="bg-black/40 border-white/10 text-white"
+                  placeholder="#FFD700"
+                />
+                <div
+                  className="h-10 w-12 rounded-md border border-white/15"
+                  style={{ background: settings.primary_color || "#FFD700" }}
+                />
+              </div>
             </div>
             <button
               onClick={saveSettings}
