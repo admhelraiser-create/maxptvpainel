@@ -83,6 +83,22 @@ class Order(BaseModel):
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
+class Trial(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    phone: str
+    locale: str = "pt-BR"
+    status: str = "pending"
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+
+class TrialCreate(BaseModel):
+    name: str
+    phone: str
+    locale: str = "pt-BR"
+
+
 class OrderCreate(BaseModel):
     name: str
     email: EmailStr
@@ -201,6 +217,29 @@ async def delete_order(order_id: str, _: bool = Depends(require_admin)):
     res = await db.orders.delete_one({"id": order_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Order not found")
+    return {"deleted": True}
+
+
+# Trials
+@api_router.post("/trial", response_model=Trial)
+async def create_trial(payload: TrialCreate):
+    trial = Trial(name=payload.name, phone=payload.phone, locale=payload.locale)
+    await db.trials.insert_one(trial.model_dump())
+    return trial
+
+
+@api_router.get("/trials", response_model=List[Trial])
+async def list_trials(_: bool = Depends(require_admin)):
+    trials = await db.trials.find({}, {"_id": 0}).to_list(1000)
+    trials.sort(key=lambda t: t.get("created_at", ""), reverse=True)
+    return trials
+
+
+@api_router.delete("/trials/{trial_id}")
+async def delete_trial(trial_id: str, _: bool = Depends(require_admin)):
+    res = await db.trials.delete_one({"id": trial_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Trial not found")
     return {"deleted": True}
 
 

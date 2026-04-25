@@ -4,7 +4,7 @@ import { ArrowRight, Play } from "lucide-react";
 
 const HERO_BG = "https://images.unsplash.com/photo-1639323251610-d8218455e596?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjBuZW9uJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzcxNTAxMTB8MA&ixlib=rb-4.1.0&q=85";
 
-export const Hero = ({ onCtaClick, onSecondaryClick }) => {
+export const Hero = ({ onCtaClick, onSecondaryClick, onTrialClick }) => {
   const { t } = useI18n();
 
   return (
@@ -76,6 +76,14 @@ export const Hero = ({ onCtaClick, onSecondaryClick }) => {
             >
               {t.hero.cta_primary}
               <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={onTrialClick}
+              data-testid="hero-cta-trial"
+              className="rounded-full px-7 py-4 text-base font-semibold inline-flex items-center gap-2 border border-[var(--gold)]/40 bg-[var(--gold)]/[0.08] text-[var(--gold)] hover:bg-[var(--gold)]/[0.14] hover:border-[var(--gold)]/70 transition"
+            >
+              <span className="h-2 w-2 rounded-full bg-[var(--gold)] animate-pulse" />
+              {t.promo.trial_cta}
             </button>
             <button
               onClick={onSecondaryClick}

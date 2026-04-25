@@ -1,0 +1,42 @@
+{
+  "summary": "Iteration 2 testing complete. Backend: 22/22 pytest passed (added 8 trial tests). Frontend: PromoBar, hero trial CTA, TrialDialog (POST /api/trial -> 200, returns id, opens wa.me popup), PaymentMethods strip with all 8 badges, admin Trials tab and list, and i18n promo bar (pt-BR/en/es) all verified working end-to-end. Existing pricing-cta-semestral checkout dialog still opens. One pre-existing UI defect persists.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "server.py", "issue": "logger reference in seed_defaults (now line 321) is declared on line 26 - this was actually fine after a recheck. Marking as RESOLVED from iteration 1."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TrialDialog (and CheckoutDialog)", "issue": "Emoji codepoints in WhatsApp message text are sent as U+FFFD replacement chars (URL contains %EF%BF%BD instead of proper UTF-8 emoji bytes). Affects \\u{1F464} (👤) and \\u{1F4F1} (📱) in TrialDialog message_intro string. Order/Trial DB record is created correctly; only the WA message text is corrupted. Same root cause as iteration 1.", "selector": "[data-testid=\"trial-submit\"]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Investigate persistent emoji corruption in wa.me URLs even with \\u{xxxx} escapes — likely the build pipeline (Babel/CRA) or a string-encoding step in buildWhatsappUrl. Try emitting the emoji bytes via String.fromCodePoint(0x1F464) at runtime or via encodeURIComponent on a UTF-8-safe source, e.g. test in /app/frontend/src/lib/api.js buildWhatsappUrl.",
+    "Optional: trigger a /api/trials fetch on tab click in AdminPage for fresher data (currently only fetched once at admin login)."
+  ],
+  "critical_code_review_comments": [
+    "Backend: TrialCreate accepts arbitrary phone/name strings without length/format validation — acceptable for MVP lead capture but consider min_length=2 and a phone regex (e.g., +?\\d{8,15}).",
+    "Backend: GET /api/trials and /api/orders return all rows with .to_list(1000) — add pagination once data grows.",
+    "Frontend: AdminPage.load() fetches plans+orders+trials together — clicking the Trials tab does not refresh data; minor UX.",
+    "Frontend: PaymentMethods badges are stylized text only (no logos). Acceptable but could be upgraded with SVG marks.",
+    "Frontend: PromoBar text uses 'pt-BR' locale tokens (12.000) which is rendered correctly per locale (12,000 in en, 12.000 in es) — verified.",
+    "i18n: dictionary.js correctly contains promo/trial/payments keys for all 3 locales — switching updates promo bar, payment section and trial dialog text."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "~95%"},
+  "test_credentials": "admin / admin123 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "No seed mutation. Test created TEST_-prefixed trial leads; one was deleted in test_create_trial_persists_and_admin_can_delete; others remain in DB (visible in admin screenshot). Main agent may want to clear them via admin UI after sign-off.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test file now has TestTrials class with 8 trial-specific tests (POST /api/trial, GET /api/trials with/without auth, DELETE flows, validation, default locale). Run: pytest /app/backend/tests/backend_test.py -v. Frontend testids verified: promo-bar, promo-trial-cta, hero-cta-trial, trial-dialog, trial-name, trial-phone, trial-submit, payment-methods, admin-tab-trials, admin-trials. AdminPage loads orders+plans+trials in a single load() call at login — clicking Trials tab does NOT issue a new GET /api/trials request. FAQ uses faq-item-{i} (button inside) NOT faq-trigger-{i}. Language switcher: open lang-switcher-trigger first, then click lang-option-{pt-BR|en|es}.",
+  "rca_of_the_issue": "Emoji-in-URL bug: TrialDialog uses \\u{1F464} (👤) and \\u{1F4F1} (📱) ES2015 unicode-escape literals. After Babel transpiles and React renders, the runtime string still appears valid in JS, but the resulting wa.me URL shows %EF%BF%BD (U+FFFD). Root cause is likely that buildWhatsappUrl in /app/frontend/src/lib/api.js (or window.open URL) is passing the message through a layer that re-encodes via latin1/cp1252 instead of UTF-8 before encodeURIComponent, mangling 4-byte codepoints into the replacement char. Mitigation candidates: (1) use String.fromCodePoint(0x1F464) at runtime to bypass any source-file/transform encoding issue; (2) drop emojis and use plain text labels (Nome:, Telefone:); (3) explicitly UTF-8-encode via TextEncoder before percent-encoding."
+}

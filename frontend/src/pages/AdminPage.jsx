@@ -107,18 +107,21 @@ export default function AdminPage() {
 function AdminDashboard({ token, onLogout, t, locale }) {
   const client = adminApi(token);
   const [orders, setOrders] = useState([]);
+  const [trials, setTrials] = useState([]);
   const [plans, setPlans] = useState([]);
   const [settings, setSettings] = useState(null);
   const [tab, setTab] = useState("orders");
 
   const load = async () => {
     try {
-      const [o, p, s] = await Promise.all([
+      const [o, tr, p, s] = await Promise.all([
         client.get("/orders"),
+        client.get("/trials"),
         api.get("/plans?only_active=false"),
         api.get("/settings"),
       ]);
       setOrders(o.data);
+      setTrials(tr.data);
       setPlans(p.data);
       setSettings(s.data);
     } catch (err) {
@@ -138,6 +141,16 @@ function AdminDashboard({ token, onLogout, t, locale }) {
     try {
       await client.delete(`/orders/${id}`);
       setOrders((prev) => prev.filter((o) => o.id !== id));
+      toast.success("OK");
+    } catch {
+      toast.error("Failed");
+    }
+  };
+
+  const deleteTrial = async (id) => {
+    try {
+      await client.delete(`/trials/${id}`);
+      setTrials((prev) => prev.filter((t) => t.id !== id));
       toast.success("OK");
     } catch {
       toast.error("Failed");
@@ -218,6 +231,7 @@ function AdminDashboard({ token, onLogout, t, locale }) {
         <div className="max-w-7xl mx-auto px-6 flex gap-2">
           {[
             { id: "orders", label: t.admin.orders, icon: Inbox },
+            { id: "trials", label: "Trials", icon: Inbox },
             { id: "plans", label: t.admin.plans, icon: Tv },
             { id: "settings", label: t.admin.settings, icon: SettingsIcon },
           ].map((tt) => {
@@ -279,6 +293,51 @@ function AdminDashboard({ token, onLogout, t, locale }) {
                         <button
                           onClick={() => deleteOrder(o.id)}
                           data-testid={`delete-order-${o.id}`}
+                          className="text-red-400 hover:text-red-300"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        )}
+
+        {tab === "trials" && (
+          <div data-testid="admin-trials" className="rounded-xl border border-white/10 overflow-hidden">
+            {trials.length === 0 ? (
+              <div className="p-10 text-center text-white/50">No trial leads yet.</div>
+            ) : (
+              <table className="w-full text-sm">
+                <thead className="bg-white/5 text-white/60 uppercase text-xs tracking-wider">
+                  <tr>
+                    <th className="text-left px-4 py-3">Nome</th>
+                    <th className="text-left px-4 py-3">Telefone</th>
+                    <th className="text-left px-4 py-3">Idioma</th>
+                    <th className="text-left px-4 py-3">Data</th>
+                    <th className="px-4 py-3"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {trials.map((tr) => (
+                    <tr key={tr.id} className="border-t border-white/5 hover:bg-white/5">
+                      <td className="px-4 py-3">{tr.name}</td>
+                      <td className="px-4 py-3 text-white/70">{tr.phone}</td>
+                      <td className="px-4 py-3">
+                        <span className="px-2 py-0.5 rounded-full bg-[var(--cyan)]/10 text-[var(--cyan)] text-xs font-medium">
+                          {tr.locale}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-white/50 text-xs">
+                        {new Date(tr.created_at).toLocaleString(locale)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <button
+                          onClick={() => deleteTrial(tr.id)}
+                          data-testid={`delete-trial-${tr.id}`}
                           className="text-red-400 hover:text-red-300"
                         >
                           <Trash2 className="h-4 w-4" />

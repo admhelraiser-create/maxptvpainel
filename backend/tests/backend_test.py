@@ -100,6 +100,9 @@ class TestAuth:
 # ---------- Orders ----------
 class TestOrders:
     def test_create_order_valid(self, client):
+        # Resolve current semestral price dynamically (admin may have changed it)
+        plans = client.get(f"{API}/plans").json()
+        sem = next(p for p in plans if p["key"] == "semestral")
         payload = {
             "name": "TEST_User",
             "email": "test_user@example.com",
@@ -111,8 +114,8 @@ class TestOrders:
         assert r.status_code == 200, r.text
         data = r.json()
         assert "id" in data
-        assert data["plan_name"] == "Semestral"
-        assert data["plan_price"] == 249.90
+        assert data["plan_name"] == sem["name_pt"]
+        assert data["plan_price"] == sem["price"]
 
     def test_create_order_invalid_plan(self, client):
         payload = {
@@ -180,3 +183,63 @@ class TestAdminUpdates:
     def test_settings_update_requires_auth(self, client):
         r = client.put(f"{API}/settings", json={"whatsapp_number": "1"})
         assert r.status_code == 401
+
+
+# ---------- Trials (new in iteration 2) ----------
+class TestTrials:
+    def test_create_trial_returns_id(self, client):
+        payload = {"name": "TEST_TrialUser", "phone": "+5511900001111", "locale": "pt-BR"}
+        r = client.post(f"{API}/trial", json=payload)
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert "id" in data and isinstance(data["id"], str) and len(data["id"]) > 0
+        assert data["name"] == payload["name"]
+        assert data["phone"] == payload["phone"]
+        assert data["locale"] == "pt-BR"
+        assert data.get("status") == "pending"
+        assert "created_at" in data
+
+    def test_trials_requires_auth(self, client):
+        r = client.get(f"{API}/trials")
+        assert r.status_code == 401
+
+    def test_trials_with_token_lists(self, auth_client):
+        r = auth_client.get(f"{API}/trials")
+        assert r.status_code == 200
+        assert isinstance(r.json(), list)
+
+    def test_create_trial_persists_and_admin_can_delete(self, client, auth_client):
+        payload = {"name": "TEST_TrialPersist", "phone": "+5511955554444", "locale": "en"}
+        c = client.post(f"{API}/trial", json=payload)
+        assert c.status_code == 200
+        tid = c.json()["id"]
+        # Listed in admin
+        r = auth_client.get(f"{API}/trials")
+        assert r.status_code == 200
+        assert any(t["id"] == tid for t in r.json())
+        # Delete with admin token
+        d = auth_client.delete(f"{API}/trials/{tid}")
+        assert d.status_code == 200
+        assert d.json().get("deleted") is True
+        # Confirm removal
+        r2 = auth_client.get(f"{API}/trials")
+        assert not any(t["id"] == tid for t in r2.json())
+
+    def test_delete_trial_requires_auth(self, client):
+        r = client.delete(f"{API}/trials/some-fake-id")
+        assert r.status_code == 401
+
+    def test_delete_nonexistent_trial_returns_404(self, auth_client):
+        r = auth_client.delete(f"{API}/trials/nonexistent-id-xyz")
+        assert r.status_code == 404
+
+    def test_create_trial_default_locale(self, client):
+        # locale optional; default pt-BR
+        r = client.post(f"{API}/trial", json={"name": "TEST_NoLocale", "phone": "+5511900000000"})
+        assert r.status_code == 200
+        assert r.json()["locale"] == "pt-BR"
+
+    def test_create_trial_validation(self, client):
+        # missing required name
+        r = client.post(f"{API}/trial", json={"phone": "+5511900000000"})
+        assert r.status_code == 422

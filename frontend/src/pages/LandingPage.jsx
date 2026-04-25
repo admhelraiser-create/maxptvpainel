@@ -1,20 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { Navbar } from "../components/Navbar";
+import { PromoBar } from "../components/PromoBar";
 import { Hero } from "../components/Hero";
 import { Features } from "../components/Features";
 import { ContentShowcase } from "../components/ContentShowcase";
 import { Pricing } from "../components/Pricing";
+import { PaymentMethods } from "../components/PaymentMethods";
 import { Testimonials } from "../components/Testimonials";
 import { FAQ } from "../components/FAQ";
 import { Footer } from "../components/Footer";
 import { WhatsAppFloat } from "../components/WhatsAppFloat";
 import { CheckoutDialog } from "../components/CheckoutDialog";
+import { TrialDialog } from "../components/TrialDialog";
 import { api } from "../lib/api";
 
 export default function LandingPage() {
   const [plans, setPlans] = useState([]);
   const [settings, setSettings] = useState(null);
   const [openCheckout, setOpenCheckout] = useState(false);
+  const [openTrial, setOpenTrial] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState(null);
 
   useEffect(() => {
@@ -48,14 +52,22 @@ export default function LandingPage() {
     }
   };
 
+  const openTrialDialog = () => setOpenTrial(true);
+
   return (
     <>
+      <PromoBar onTrialClick={openTrialDialog} />
       <Navbar onSubscribeClick={subscribeQuick} />
       <main>
-        <Hero onCtaClick={subscribeQuick} onSecondaryClick={scrollToPlans} />
+        <Hero
+          onCtaClick={subscribeQuick}
+          onSecondaryClick={scrollToPlans}
+          onTrialClick={openTrialDialog}
+        />
         <Features />
         <ContentShowcase />
         <Pricing plans={plans} onSelect={openWith} />
+        <PaymentMethods />
         <Testimonials />
         <FAQ />
       </main>
@@ -65,6 +77,11 @@ export default function LandingPage() {
         open={openCheckout}
         onOpenChange={setOpenCheckout}
         plan={selectedPlan}
+        settings={settings}
+      />
+      <TrialDialog
+        open={openTrial}
+        onOpenChange={setOpenTrial}
         settings={settings}
       />
     </>
