@@ -58,7 +58,7 @@ export default function AdminPage() {
               <Tv className="h-5 w-5 text-[var(--gold)]" />
             </span>
             <div>
-              <div className="font-display font-black tracking-tight">NeonStream</div>
+              <div className="font-display font-black tracking-tight">Max IPTV Stream</div>
               <div className="text-xs text-white/50">{t.admin.login_title}</div>
             </div>
           </div>
@@ -217,7 +217,7 @@ function AdminDashboard({ token, onLogout, t, locale }) {
               <Tv className="h-5 w-5 text-[var(--gold)]" />
             </span>
             <div>
-              <div className="font-display font-bold tracking-tight">NeonStream</div>
+              <div className="font-display font-bold tracking-tight">{settings?.business_name || "Max IPTV Stream"}</div>
               <div className="text-xs text-white/50">Admin</div>
             </div>
           </div>
