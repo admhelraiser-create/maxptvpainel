@@ -1,0 +1,118 @@
+{
+  "project_type": "hybrid_fullstack",
+  "theme": "dark",
+  "archetype": "7 (Electric & Neon) + 5 (Jewel & Luxury) Hybrid",
+  "mood": "Cinematic, premium, high-tech, trustworthy, and immersive.",
+  "global_rules": {
+    "border_radius": "rounded-2xl for large cards, rounded-full for pills/CTAs, rounded-lg for inner elements",
+    "glassmorphism": "bg-black/60 backdrop-blur-2xl border border-white/10",
+    "shadows": "Ambient glows instead of drop-shadows. e.g., shadow-[0_0_40px_-10px_rgba(0,229,255,0.3)] for Cyan focus",
+    "contrast": "Text must meet APCA standards. Use text-white for primary, text-white/70 for secondary."
+  },
+  "colors": {
+    "background": {
+      "default": "#050505",
+      "surface": "#0A0A0A",
+      "surface_elevated": "#121212"
+    },
+    "primary": {
+      "DEFAULT": "#FFD700",
+      "hover": "#FFEA00",
+      "glow": "rgba(255, 215, 0, 0.4)"
+    },
+    "secondary": {
+      "DEFAULT": "#00E5FF",
+      "hover": "#33EFFF",
+      "glow": "rgba(0, 229, 255, 0.4)"
+    },
+    "accent": {
+      "success": "#00FF66",
+      "whatsapp": "#25D366"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.08)",
+      "focus": "#00E5FF"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-6xl+ font-black tracking-tighter leading-tight",
+      "h2": "text-3xl md:text-4xl font-bold tracking-tight leading-snug",
+      "h3": "text-xl md:text-2xl font-semibold tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-base md:text-lg leading-relaxed",
+      "small": "text-sm font-medium tracking-wide uppercase"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Use p-6, p-8, p-12, py-24 for large sections. Containers must have ample breathing room.",
+    "grid_strategy": {
+      "features": "Bento Grid (Mode A) - grid-cols-1 md:grid-cols-12 gap-6. Mix spanning sizes (col-span-8, col-span-4).",
+      "pricing": "grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end (highlighted plan scales up).",
+      "admin_dashboard": "Control Room Grid (Mode B) - tight gaps (gap-4), strict dense hierarchy."
+    },
+    "hero_overlay": "bg-gradient-to-r from-black/95 via-black/70 to-transparent (allows image to peek through on right)."
+  },
+  "components_instructions": {
+    "navigation": "Crystal Glass sticky header. z-50, backdrop-blur-xl bg-black/60, border-b border-white/5. Includes Brand Logo, Links, Language Switcher (PT/ES/EN), and Primary CTA (Assinar).",
+    "hero": "Full viewport height (min-h-[90vh]). Heavy typography on the left, cinematic background image. Use a primary 'Assinar Agora' button with a glowing hover effect.",
+    "pricing_cards": "Dark surfaces (#0A0A0A). 1px border-white/10. The 'Semestral' or 'Anual' plan MUST be highlighted with a Tracing Beam border effect or solid Cyan/Gold border and a 'Mais Vendido' (Best Seller) badge.",
+    "features_bento": "Asymmetric bento box layout showcasing 4K Ultra HD, Multi-device, EPG, +100k contents. Use subtle glassmorphism and icons.",
+    "content_showcase": "Horizontal scrolling marquee (using react-fast-marquee or framer-motion) showing genre chips or channel/movie vibes (Sports, Movies, Series, Kids).",
+    "whatsapp_cta": "Floating fixed button at bottom-right (z-50) using the WhatsApp brand color (#25D366). Also, the final checkout form must redirect to WhatsApp API with encoded text.",
+    "admin_dashboard": "Flat, functional layout. Use Shadcn Table for orders, Dialog for CRUD operations. Keep it dense (py-2, px-4). Remove heavy glass effects here for better data legibility."
+  },
+  "interactions_and_motion": {
+    "scroll": "Use Lenis for smooth scrolling.",
+    "hover_states": "Cards lift up (-translate-y-2) and gain a subtle colored shadow (shadow-[0_8px_30px_rgba(0,229,255,0.1)]).",
+    "buttons": "Active scale-down (active:scale-95). Glow effect on hover."
+  },
+  "testing": {
+    "data_testid_rules": "All interactive elements (buttons, inputs, language switchers, pricing cards) MUST have kebab-case data-testid attributes (e.g., 'hero-cta-button', 'pricing-plan-anual', 'whatsapp-float-btn')."
+  },
+  "media": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1639323251610-d8218455e596?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjBuZW9uJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzcxNTAxMTB8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Dark neon abstract texture for the main hero background.",
+      "category": "hero"
+    },
+    "showcase_sports": {
+      "url": "https://images.unsplash.com/photo-1776160043138-52e2cf9c6e4e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxzb2NjZXIlMjBzdGFkaXVtJTIwbmlnaHR8ZW58MHx8fHwxNzc3MTUwMTAyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Soccer stadium at night for the sports channel showcase.",
+      "category": "features"
+    },
+    "showcase_cinema": {
+      "url": "https://images.pexels.com/photos/8273617/pexels-photo-8273617.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Dark cinematic home theater environment for movies showcase.",
+      "category": "features"
+    },
+    "testimonials_bg": {
+      "url": "https://images.unsplash.com/photo-1759735541630-036eefb7cd3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGRhcmslMjBuZW9uJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzcxNTAxMTB8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract blue/purple streaks for testimonial section background.",
+      "category": "backgrounds"
+    }
+  },
+  "i18n_strategy": {
+    "default_locale": "pt-BR",
+    "supported_locales": ["pt-BR", "es", "en"],
+    "implementation": "Use a simple Context or Zustand store for dictionary lookups in the frontend."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup standard Tailwind layout and install framer-motion, lucide-react, and @phosphor-icons/react.",
+    "2. Build the Landing Page focusing on emotional cinematic vibes using the dark theme and neon/gold accents.",
+    "3. Use the provided media URLs for backgrounds and showcase cards. DO NOT use placeholder services.",
+    "4. Implement pricing cards with the 'highlight' logic on Semestral/Anual.",
+    "5. The checkout flow is a simple Shadcn form (Name, Email, Phone, Plan select) that triggers a window.open to a WhatsApp API link.",
+    "6. Build a separate /admin route with a dashboard layout (Control Room Grid) using Shadcn tables to display mock orders.",
+    "7. Ensure all buttons and form elements include 'data-testid' attributes."
+  ]
+}
