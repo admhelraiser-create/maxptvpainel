@@ -23,7 +23,7 @@ export const dictionary = {
       disclaimer: "Ao continuar, você concorda em receber suas credenciais via WhatsApp.",
       success: "Teste solicitado! Abrindo WhatsApp...",
       error: "Falha ao registrar teste. Tente novamente.",
-      wa_intro: "Olá! Quero solicitar meu teste grátis de 6h 🎬",
+      wa_intro: "Olá! Quero solicitar meu teste grátis de 6h",
     },
     payments: {
       eyebrow: "Formas de pagamento",
@@ -145,7 +145,7 @@ export const dictionary = {
       disclaimer: "By continuing, you agree to receive your credentials on WhatsApp.",
       success: "Trial requested! Opening WhatsApp...",
       error: "Failed to register trial. Try again.",
-      wa_intro: "Hi! I'd like to request my 6h free trial 🎬",
+      wa_intro: "Hi! I'd like to request my 6h free trial",
     },
     payments: {
       eyebrow: "Payment methods",
@@ -233,7 +233,7 @@ export const dictionary = {
       disclaimer: "Al continuar, aceptas recibir tus credenciales por WhatsApp.",
       success: "¡Prueba solicitada! Abriendo WhatsApp...",
       error: "Error al registrar la prueba. Inténtalo de nuevo.",
-      wa_intro: "¡Hola! Quiero solicitar mi prueba gratis de 6h 🎬",
+      wa_intro: "¡Hola! Quiero solicitar mi prueba gratis de 6h",
     },
     payments: {
       eyebrow: "Métodos de pago",

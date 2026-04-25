@@ -45,7 +45,7 @@ export const CheckoutDialog = ({ open, onOpenChange, plan, settings }) => {
       });
       toast.success(t.checkout.success);
       const planName = plan[nameKey(locale)];
-      const message = `${t.whatsapp.message_intro} *${planName}* — ${formatCurrency(plan.price, locale)}\n\n\u{1F464} ${form.name}\n\u{1F4E7} ${form.email}\n\u{1F4F1} ${form.phone}${form.notes ? `\n\u{1F4DD} ${form.notes}` : ""}`;
+      const message = `${t.whatsapp.message_intro} *${planName}* — ${formatCurrency(plan.price, locale)}\n\nNome: ${form.name}\nE-mail: ${form.email}\nTelefone: ${form.phone}${form.notes ? `\nObs: ${form.notes}` : ""}`;
       const url = buildWhatsappUrl(settings?.whatsapp_number || "5511999999999", message);
       window.open(url, "_blank");
       onOpenChange(false);

@@ -24,7 +24,7 @@ export const TrialDialog = ({ open, onOpenChange, settings }) => {
     setLoading(true);
     try {
       await api.post("/trial", { name: form.name, phone: form.phone, locale });
-      const message = `${t.trial.wa_intro}\n\n\u{1F464} ${form.name}\n\u{1F4F1} ${form.phone}`;
+      const message = `${t.trial.wa_intro}\n\nNome: ${form.name}\nTelefone: ${form.phone}`;
       const url = buildWhatsappUrl(settings?.whatsapp_number || "5511999999999", message);
       window.open(url, "_blank");
       toast.success(t.trial.success);

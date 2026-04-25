@@ -5,7 +5,7 @@ import { MessageCircle } from "lucide-react";
 
 export const WhatsAppFloat = ({ number }) => {
   const { t } = useI18n();
-  const url = buildWhatsappUrl(number, t.whatsapp.message_intro + " 👋");
+  const url = buildWhatsappUrl(number, t.whatsapp.message_intro);
   return (
     <a
       href={url}
