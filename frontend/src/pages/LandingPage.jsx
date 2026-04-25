@@ -1,0 +1,72 @@
+import React, { useEffect, useState } from "react";
+import { Navbar } from "../components/Navbar";
+import { Hero } from "../components/Hero";
+import { Features } from "../components/Features";
+import { ContentShowcase } from "../components/ContentShowcase";
+import { Pricing } from "../components/Pricing";
+import { Testimonials } from "../components/Testimonials";
+import { FAQ } from "../components/FAQ";
+import { Footer } from "../components/Footer";
+import { WhatsAppFloat } from "../components/WhatsAppFloat";
+import { CheckoutDialog } from "../components/CheckoutDialog";
+import { api } from "../lib/api";
+
+export default function LandingPage() {
+  const [plans, setPlans] = useState([]);
+  const [settings, setSettings] = useState(null);
+  const [openCheckout, setOpenCheckout] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(null);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const [p, s] = await Promise.all([api.get("/plans"), api.get("/settings")]);
+        setPlans(p.data);
+        setSettings(s.data);
+      } catch (e) {
+        console.error("Failed to load data", e);
+      }
+    })();
+  }, []);
+
+  const openWith = (plan) => {
+    setSelectedPlan(plan);
+    setOpenCheckout(true);
+  };
+
+  const scrollToPlans = () => {
+    const el = document.getElementById("plans");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const subscribeQuick = () => {
+    if (plans.length > 0) {
+      const highlighted = plans.find((p) => p.highlight) || plans[0];
+      openWith(highlighted);
+    } else {
+      scrollToPlans();
+    }
+  };
+
+  return (
+    <>
+      <Navbar onSubscribeClick={subscribeQuick} />
+      <main>
+        <Hero onCtaClick={subscribeQuick} onSecondaryClick={scrollToPlans} />
+        <Features />
+        <ContentShowcase />
+        <Pricing plans={plans} onSelect={openWith} />
+        <Testimonials />
+        <FAQ />
+      </main>
+      <Footer settings={settings} />
+      <WhatsAppFloat number={settings?.whatsapp_number} />
+      <CheckoutDialog
+        open={openCheckout}
+        onOpenChange={setOpenCheckout}
+        plan={selectedPlan}
+        settings={settings}
+      />
+    </>
+  );
+}
